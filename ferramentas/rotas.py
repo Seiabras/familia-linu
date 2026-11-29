@@ -2,7 +2,7 @@
 reescreve, no index.html, o bloco das rotas (entre <div class="rotas" ...> e o fim dele) e os “a partir de” da legenda
 (<p class="ilha-preco" data-irmao="…">). O resto da página continua sendo editado à mão.
 
-    python3 ferramentas/rotas.py               com os preços atuais do GitHub (é o que o Actions roda antes de publicar)
+    python3 ferramentas/rotas.py               com os preços no ar em cada site (é o que o Actions roda antes de publicar)
     python3 ferramentas/rotas.py --local       com os repositórios irmãos ao lado deste, no computador
     python3 ferramentas/rotas.py --conferir    só diz se a página está em dia (sai com erro se não estiver)
 """
@@ -14,22 +14,24 @@ from pathlib import Path
 from urllib.parse import quote
 
 RAIZ = Path(__file__).resolve().parent.parent
-FONTES = {  # onde mora o preço de cada irmão: o repositório e o arquivo
-    'sites': ('linu-sites', 'ferramentas/pagina/precos.json'),
-    'digital': ('digital-linu', 'precos.json'),
-    'seguro': ('linu-seguro', 'precos.json'),
-    'farol': ('linu-farol', 'precos.json'),
+FONTES = {  # onde mora o preço de cada irmão: o repositório, o arquivo nele e o site que o publica em /precos.json
+    'sites': ('linu-sites', 'ferramentas/pagina/precos.json', 'https://sites.linupedia.com.br'),
+    'digital': ('digital-linu', 'precos.json', 'https://digital.linupedia.com.br'),
+    'seguro': ('linu-seguro', 'precos.json', 'https://seguro.linupedia.com.br'),
+    'farol': ('linu-farol', 'precos.json', 'https://farol.linupedia.com.br'),
 }
+# Desde 29/11/2026 os repositórios dos irmãos são privados: o raw.githubusercontent.com dá 404 sem login, e cada
+# irmão passou a publicar o próprio precos.json no site.
 NOMES = {'sites': 'Linu Sites', 'digital': 'Digital Linu', 'seguro': 'Linu Seguro', 'farol': 'Linu Farol'}
 ILHA = {'sites': ('ilha-sites-p.png', 66, 41), 'digital': ('ilha-digital-p.png', 58, 35), 'seguro': ('ilha-seguro-p.png', 61, 37)}
 
 
 def ler(irmao, local):
-    repo, arquivo = FONTES[irmao]
+    repo, arquivo, site = FONTES[irmao]
     if local:
         texto = (RAIZ.parent / repo / arquivo).read_text(encoding='utf-8')
     else:
-        url = f'https://raw.githubusercontent.com/Seiabras/{repo}/main/{arquivo}'
+        url = f'{site}/precos.json'
         texto = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'familia-linu'}), timeout=30).read().decode()
     dados = json.loads(texto)
     if irmao == 'sites':  # o Linu Sites guarda por moeda; os mensais têm o nome começando com plano_

@@ -47,8 +47,8 @@ o GitHub Actions entrega o site na VM da Oracle e o Caddy serve o subdomínio (d
 - **As ilhas (a legenda), para onde ir e as rotas:** as rotas são os pacotes que passam por mais de uma ilha, com as
   paradas, os itens com a etiqueta de quem faz e o total. **Os preços vêm dos irmãos** (07/11/2026): as rotas ficam no
   `rotas.json` (cada item é o id de um serviço no `precos.json` do irmão), e o `ferramentas/rotas.py` reescreve o bloco
-  das rotas e os “a partir de” da legenda. O Actions roda antes de cada publicação, com os preços atuais do GitHub, e
-  publica de novo todo dia às 6h, então um preço mudado num irmão chega aqui no mesmo dia. No computador:
+  das rotas e os “a partir de” da legenda. O Actions roda antes de cada publicação, com os preços que cada irmão publica em `/precos.json`
+  (desde 29/11/2026, quando os repositórios deles ficaram privados; antes vinham do GitHub), e publica de novo todo dia às 6h, então um preço mudado num irmão chega aqui no mesmo dia. No computador:
   `python3 ferramentas/rotas.py --local` (com os repositórios irmãos ao lado).
 - **Três versões (07/11/2026):** no celular, a **placa de baixo** (presa ao alcance do polegar) tem o Menu, com a rosa
   dos ventos e o nome da parte da carta que está na tela, e o “Falar com o Linu”; o menu sobe de baixo, numa placa, e a
