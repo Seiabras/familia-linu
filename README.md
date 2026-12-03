@@ -72,3 +72,10 @@ python3 -m http.server 8000
 
 PolyForm Noncommercial 1.0.0 (`LICENSE.md`): o código pode ser lido, estudado e alterado para fins não comerciais;
 uso comercial só com autorização por escrito.
+
+## Termos de uso e Privacidade
+
+`termos.html` e `privacidade.html` (regra 15, 3/12/2026), ligadas no rodapé de toda página em pt-BR. Foram escritas a
+partir do que o site faz: o formulário de pedido (linu-pedidos, 12 meses, aviso pelo Resend), o contador de visitas do
+Linu Farol (sem cookie) e o tema no `localStorage`. Mudou o que o site guarda ou manda, muda o texto junto (os textos
+comuns saem do mesmo modelo nos cinco sites da família).
