@@ -219,6 +219,8 @@ a.marca-ilha:hover { background: #FDE68A; transform: translate(-50%, calc(-50% -
 .rodape-dentro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .rodape p { margin: 0; }
 .rodape a { color: #7DD3FC; }
+/* O © e a licença (3/12/2026, regra 15): uma linha inteira embaixo */
+.rodape-direitos { flex-basis: 100%; font-size: .85rem; }
 .rodape-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .rodape-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
 
